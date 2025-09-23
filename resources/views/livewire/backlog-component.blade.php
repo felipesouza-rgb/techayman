@@ -4,11 +4,11 @@
     @endif
 
     <div class="mb-4 space-y-2">
-        <input type="text" wire:model="task_name" placeholder="Nome da task" class="border p-2 rounded w-full">
-        <textarea wire:model="description" placeholder="Descrição (opcional)" class="border p-2 rounded w-full"></textarea>
+        <input type="text" wire:model="task_name" placeholder="task Name" class="border p-2 rounded w-full">
+        <textarea wire:model="description" placeholder="Description (optional)" class="border p-2 rounded w-full"></textarea>
 
         <select wire:model="type" class="border p-2 rounded w-full">
-            <option value="">Selecione o tipo</option>
+            <option value="">Seclect Type</option>
             <option value="feature">Feature</option>
             <option value="bugfix">Bugfix</option>
             <option value="new screen">New Screen</option>
@@ -27,24 +27,24 @@
         </select>
 
         <select wire:model="assigned_to" class="border p-2 rounded w-full">
-            <option value="">Selecionar responsável</option>
+            <option value="">Select Responsible</option>
             @foreach($users as $user)
                 <option value="{{ $user->id }}">{{ $user->name }}</option>
             @endforeach
         </select>
 
         <select wire:model="project_id" class="border p-2 rounded w-full">
-            <option value="">Selecionar projeto</option>
+            <option value="">Select project</option>
             @foreach($projects as $project)
                 <option value="{{ $project->id }}">{{ $project->name }}</option>
             @endforeach
         </select>
 
         @if($isEdit)
-            <button wire:click="update" class="bg-blue-500 text-white px-4 py-2 rounded">Atualizar</button>
-            <button wire:click="resetInput" class="bg-gray-500 text-white px-4 py-2 rounded">Cancelar</button>
+            <button wire:click="update" class="bg-blue-500 text-white px-4 py-2 rounded">update</button>
+            <button wire:click="resetInput" class="bg-gray-500 text-white px-4 py-2 rounded">Cancel</button>
         @else
-            <button wire:click="store" class="bg-green-500 text-white px-4 py-2 rounded">Criar</button>
+            <button wire:click="store" class="bg-green-500 text-white px-4 py-2 rounded">Create</button>
         @endif
     </div>
 
@@ -53,10 +53,10 @@
             <tr>
                 <th class="border p-2">ID</th>
                 <th class="border p-2">Task</th>
-                <th class="border p-2">Projeto</th>
-                <th class="border p-2">Responsável</th>
+                <th class="border p-2">Project</th>
+                <th class="border p-2">Responsible</th>
                 <th class="border p-2">Status</th>
-                <th class="border p-2">Ações</th>
+                <th class="border p-2">Action</th>
             </tr>
         </thead>
         <tbody>
@@ -68,8 +68,8 @@
                     <td class="border p-2">{{ $backlog->assignedTo->name ?? '' }}</td>
                     <td class="border p-2">{{ $backlog->status }}</td>
                     <td class="border p-2 space-x-2">
-                        <button wire:click="edit({{ $backlog->id }})" class="bg-yellow-500 text-white px-2 py-1 rounded">Editar</button>
-                        <button wire:click="delete({{ $backlog->id }})" class="bg-red-500 text-white px-2 py-1 rounded">Deletar</button>
+                        <button wire:click="edit({{ $backlog->id }})" class="bg-yellow-500 text-white px-2 py-1 rounded">Edit</button>
+                        <button wire:click="delete({{ $backlog->id }})" class="bg-red-500 text-white px-2 py-1 rounded">Delete</button>
                     </td>
                 </tr>
             @endforeach

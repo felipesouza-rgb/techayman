@@ -14,7 +14,7 @@
         <input type="date" wire:model="deploy_date" class="border p-2 rounded w-full" placeholder="Data do deploy">
 
         <select wire:model="user_id" class="border p-2 rounded w-full">
-            <option value="">Selecionar usuário</option>
+            <option value="">Select user</option>
             @foreach($users as $user)
                 <option value="{{ $user->id }}">{{ $user->name }}</option>
             @endforeach
@@ -36,10 +36,10 @@
         </select>
 
         @if($isEdit)
-            <button wire:click="update" class="bg-blue-500 text-white px-4 py-2 rounded">Atualizar</button>
-            <button wire:click="resetInput" class="bg-gray-500 text-white px-4 py-2 rounded">Cancelar</button>
+            <button wire:click="update" class="bg-blue-500 text-white px-4 py-2 rounded">update</button>
+            <button wire:click="resetInput" class="bg-gray-500 text-white px-4 py-2 rounded">Cancel</button>
         @else
-            <button wire:click="store" class="bg-green-500 text-white px-4 py-2 rounded">Criar</button>
+            <button wire:click="store" class="bg-green-500 text-white px-4 py-2 rounded">Create</button>
         @endif
     </div>
 
@@ -47,13 +47,13 @@
         <thead class="bg-gray-200">
             <tr>
                 <th class="border p-2">ID</th>
-                <th class="border p-2">Projeto</th>
-                <th class="border p-2">Data Deploy</th>
-                <th class="border p-2">Usuário</th>
-                <th class="border p-2">Versão</th>
+                <th class="border p-2">Project</th>
+                <th class="border p-2"> Deploy Date</th>
+                <th class="border p-2">User</th>
+                <th class="border p-2">version</th>
                 <th class="border p-2">Status</th>
                 <th class="border p-2">Backlog</th>
-                <th class="border p-2">Ações</th>
+                <th class="border p-2">Action</th>
             </tr>
         </thead>
         <tbody>
@@ -67,8 +67,8 @@
                     <td class="border p-2">{{ $changelog->status }}</td>
                     <td class="border p-2">{{ $changelog->backlog->task_name ?? '' }}</td>
                     <td class="border p-2 space-x-2">
-                        <button wire:click="edit({{ $changelog->id }})" class="bg-yellow-500 text-white px-2 py-1 rounded">Editar</button>
-                        <button wire:click="delete({{ $changelog->id }})" class="bg-red-500 text-white px-2 py-1 rounded">Deletar</button>
+                        <button wire:click="edit({{ $changelog->id }})" class="bg-yellow-500 text-white px-2 py-1 rounded">Edit</button>
+                        <button wire:click="delete({{ $changelog->id }})" class="bg-red-500 text-white px-2 py-1 rounded">Delete</button>
                     </td>
                 </tr>
             @endforeach

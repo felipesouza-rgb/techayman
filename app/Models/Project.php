@@ -2,24 +2,30 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Project extends Model
 {
-    public function company() {
-    return $this->belongsTo(Company::class);
-}
+    use HasFactory;
 
-public function users() {
-    return $this->belongsToMany(User::class, 'project_users');
-}
+    protected $fillable = ['name', 'company_id'];
 
-public function backlogs() {
-    return $this->hasMany(Backlog::class);
-}
+    // Um projeto pertence a uma empresa
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
 
-public function changelogs() {
-    return $this->hasMany(Changelog::class);
-}
+    // Um projeto pode ter vários backlogs
+    public function backlogs()
+    {
+        return $this->hasMany(Backlog::class);
+    }
 
+    // Um projeto pode ter vários changelogs
+    public function changelogs()
+    {
+        return $this->hasMany(Changelog::class);
+    }
 }

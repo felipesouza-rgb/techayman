@@ -3,19 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Backlog extends Model
-{
-    public function project() {
-    return $this->belongsTo(Project::class);
-}
+{use HasFactory;
+    protected $fillable = ['title', 'description', 'project_id'] ;
 
-public function assignedTo() {
-    return $this->belongsTo(User::class, 'assigned_to');
-}
-
-public function changelog() {
-    return $this->hasOne(Changelog::class);
-}
-
+    public function project(){
+        return $this->belongsTo(Project::class);
+    }
 }
